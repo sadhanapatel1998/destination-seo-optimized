@@ -1,0 +1,127 @@
+# =====================================================================
+#  Destination VISA & Passport - Apache rules
+#  BACK UP THE EXISTING .htaccess BEFORE REPLACING IT ON THE SERVER.
+#  Preferred URL format:  https://domain.com/page-name  (HTTPS, non-www,
+#  lowercase, no .php/.html, no trailing slash)
+#  Works on a normal domain AND inside a sub-folder (e.g. XAMPP localhost).
+# =====================================================================
+
+DirectoryIndex index.php
+Options -Indexes -MultiViews
+ServerSignature Off
+AcceptPathInfo Off
+
+# ---- Error pages (keep real 404 / 403 status codes: no soft 404) ----
+# NOTE: this path is from the domain root. If the site lives in a sub-folder, change it to /folder/404.php
+ErrorDocument 404 /404.php
+ErrorDocument 403 /404.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# ---- 0. Work out the folder this site lives in (BASE = "/" on a normal domain) ----
+RewriteCond %{REQUEST_URI}::$1 ^(.*?/)(.*)::\2$
+RewriteRule ^(.*)$ - [E=BASE:%1]
+
+# Redirect scheme: always https on a live domain; on localhost keep whatever the developer is using
+RewriteRule ^ - [E=SCH:https]
+RewriteCond %{HTTP_HOST} ^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+RewriteRule ^ - [E=SCH:%{REQUEST_SCHEME}]
+
+# ---- 1. www -> non-www over HTTPS in ONE redirect (no chains) ----
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301,NE]
+
+# ---- 2. HTTP -> HTTPS (also safe behind Cloudflare / proxies; skipped on localhost) ----
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteCond %{HTTP:CF-Visitor} !"scheme":"https" [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301,NE]
+
+# ---- 3. Block private files / folders ----
+RewriteRule ^include(/|$) - [F,L]
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ [^\ ?]*/(robots|sitemap)\.php [NC]
+RewriteRule ^ - [F,L]
+RewriteCond %{REQUEST_URI} !/\.well-known/
+RewriteRule (^|/)\. - [F,L]
+RewriteRule \.(psd|bak|sql|log|ini|md|zip|sh)$ - [F,L]
+
+# ---- 4. robots.txt and sitemap.xml are generated automatically ----
+RewriteRule ^robots\.txt$ robots.php [L]
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+# ---- 5. Old index URL -> homepage ----
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ [^\ ?]*/index(\.php|\.html)?[?\ ] [NC]
+RewriteRule ^index(\.php|\.html)?$ %{ENV:SCH}://%{HTTP_HOST}%{ENV:BASE} [L,R=301,NE]
+
+# ---- 6. Remove .php from public URLs (GET/HEAD only; form endpoint in /assets untouched) ----
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{THE_REQUEST} \.php[?\ ]
+RewriteRule ^(?!assets/|include/)(.+)\.php$ %{ENV:SCH}://%{HTTP_HOST}%{ENV:BASE}$1 [L,R=301,NE]
+
+# ---- 7. Old .html URLs -> clean URL (only if a matching page exists) ----
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteCond %{THE_REQUEST} \.html[?\ ]
+RewriteCond %{DOCUMENT_ROOT}%{ENV:BASE}$1.php -f
+RewriteRule ^(.+)\.html$ %{ENV:SCH}://%{HTTP_HOST}%{ENV:BASE}$1 [L,R=301,NE]
+
+# ---- 8. Trailing slash -> no trailing slash (301) ----
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteCond %{DOCUMENT_ROOT}%{ENV:BASE}$1.php -f
+RewriteRule ^([a-z0-9-]+)/$ %{ENV:SCH}://%{HTTP_HOST}%{ENV:BASE}$1 [L,R=301,NE]
+
+# ---- 9. Serve /page-name from page-name.php (internal rewrite) ----
+RewriteCond $1 !^404$
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}%{ENV:BASE}$1.php -f
+RewriteRule ^([a-z0-9-]+)$ $1.php [L]
+
+# ---- 10. Permanently removed pages -> 410 Gone (add one line per page) ----
+# RewriteRule ^old-page$ - [G,L]
+
+# ---- 11. Renamed pages -> 301 to the new URL (add one line per page) ----
+# RewriteRule ^old-page$ %{ENV:SCH}://%{HTTP_HOST}%{ENV:BASE}new-page [L,R=301,NE]
+</IfModule>
+
+# ---- Security headers ----
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+    Header unset X-Powered-By
+</IfModule>
+
+# ---- Compression ----
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/javascript text/javascript application/json image/svg+xml
+    AddOutputFilterByType DEFLATE font/ttf font/otf application/vnd.ms-fontobject
+</IfModule>
+
+# ---- Browser caching for static files ----
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg  "access plus 1 year"
+    ExpiresByType image/png   "access plus 1 year"
+    ExpiresByType image/webp  "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType font/woff2  "access plus 1 year"
+    ExpiresByType font/woff   "access plus 1 year"
+    ExpiresByType font/ttf    "access plus 1 year"
+    ExpiresByType text/css    "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType text/javascript "access plus 7 days"
+</IfModule>
+
+# ---- Make sure fonts / webp have the right MIME type ----
+<IfModule mod_mime.c>
+    AddType font/woff2 .woff2
+    AddType image/webp .webp
+</IfModule>
