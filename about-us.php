@@ -39,20 +39,31 @@ $seo = [
         <!-- feature area -->
         <div class="feature-area py-120">
             <div class="container">
-                <div class="row">
-                    <div class="col-md-6 col-lg-4">
-                        <div class="feature-item active">
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-item active h-100">
+                            <div class="feature-icon">
+                                <i class="flaticon-education"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4><a href="<?= $BASE ?>/study-abroad">Study Abroad</a></h4>
+                                <p>Get personalized guidance on choosing a country, shortlisting universities, preparing your SOP and documents, and filing your student visa.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-item h-100">
                             <div class="feature-icon">
                                 <i class="flaticon-education-1"></i>
                             </div>
                             <div class="feature-content">
-                                <h4><a href="javascript:void(0)">Passport Consultant</a></h4>
+                                <h4><a href="<?= $BASE ?>/passport">Passport Consultant</a></h4>
                                 <p>Destination Visa and Passport makes getting your passport easy. Our experts assist with new passports, renewals, and document checks for a fast, simple process.</p>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="feature-item">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-item active h-100">
                             <div class="feature-icon">
                                 <i class="flaticon-technology"></i>
                             </div>
@@ -62,8 +73,8 @@ $seo = [
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="feature-item active">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-item h-100">
                             <div class="feature-icon">
                                 <i class="flaticon-education"></i>
                             </div>
@@ -73,17 +84,6 @@ $seo = [
                             </div>
                         </div>
                     </div>
-                    <!--<div class="col-md-6 col-lg-4">-->
-                    <!--    <div class="feature-item">-->
-                    <!--        <div class="feature-icon">-->
-                    <!--            <i class="flaticon-education-3"></i>-->
-                    <!--        </div>-->
-                    <!--        <div class="feature-content">-->
-                    <!--            <h4><a href="javascript:void(0)">Immigration Resources</a></h4>-->
-                    <!--            <p>Immigration resources provide valuable information and support for individuals looking to move to a new country, whether for work, study, family reunification.</p>-->
-                    <!--        </div>-->
-                    <!--    </div>-->
-                    <!--</div>-->
                 </div>
             </div>
         </div>

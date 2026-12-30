@@ -509,9 +509,15 @@ theme button
 ====================== */
 
 .theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  white-space: nowrap;
   font-size: 14px;
   color: #ffffff;
-  padding: 7px 7px 7px 7px;
+  padding: 10px 14px;
+  border-radius: 6px;
   text-transform: uppercase;
   position: relative;
   cursor: pointer;
@@ -531,14 +537,39 @@ theme button
 }
 
 .theme-btn i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   height: 25px;
   width: 25px;
   line-height: 25px;
   color: #ec1a22;
   background: #fff;
-  margin-left: 12px;
-  border-radius: 0px;
+  margin-left: 0;
+  border-radius: 4px;
+  flex-shrink: 0;
   transition: all .5s ease-in-out;
+}
+
+@media (max-width: 575px) {
+  .hero-content .hero-btn {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-content .hero-btn .theme-btn {
+    width: auto;
+    font-size: 12px;
+    padding: 8px 11px;
+    gap: 7px;
+  }
+  .hero-content .hero-btn .theme-btn i {
+    width: 21px;
+    height: 21px;
+    line-height: 21px;
+    font-size: 11px;
+  }
 }
 
 .theme-btn:hover i {
@@ -5117,5 +5148,293 @@ p.service-text {
   .lp-showcase-actions .lp-call-link {
     width: 100%;
     justify-content: center;
+  }
+}
+
+/* ===== Scoped Study Abroad Hero, Flag Strip & Counselling Modal (.sa-page) ===== */
+.sa-page .sa-hero {
+  background:
+    radial-gradient(circle at 86% 18%, rgba(236, 26, 34, 0.06), transparent 44%),
+    radial-gradient(circle at 12% 85%, rgba(3, 31, 75, 0.06), transparent 50%),
+    linear-gradient(180deg, #fafcff 0%, #f2f6fc 100%);
+  border-bottom: 1px solid #e4ebf5;
+  padding: 44px 0 40px;
+  color: #222;
+}
+.sa-page .sa-hero-grid {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  gap: 44px;
+  align-items: center;
+}
+.sa-page .sa-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #031F4B;
+  margin-bottom: 14px;
+}
+.sa-page .sa-breadcrumb a {
+  color: #031F4B;
+  font-weight: 600;
+}
+.sa-page .sa-breadcrumb a:hover {
+  color: #ec1a22;
+}
+.sa-page .sa-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #f2cfd2;
+  color: #031F4B;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px 6px 10px;
+  border-radius: 99px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(3, 31, 75, 0.05);
+}
+.sa-page .sa-eyebrow svg {
+  color: #ec1a22;
+  background: #fff0f0;
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  border-radius: 50%;
+}
+.sa-page .sa-hero h1 {
+  color: #031F4B;
+  font-size: clamp(30px, 3.7vw, 45px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-bottom: 16px;
+}
+.sa-page .sa-hero-desc {
+  color: #222;
+  font-size: 16.5px;
+  line-height: 1.68;
+  margin-bottom: 26px;
+  max-width: 550px;
+}
+.sa-page .sa-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.sa-page .sa-explore-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #031F4B;
+  background: #fff;
+  border: 1.5px solid #d5dfee;
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+.sa-page .sa-explore-link:hover {
+  background: #031F4B;
+  border-color: #031F4B;
+  color: #fff;
+  gap: 11px;
+}
+.sa-page .sa-hero-media {
+  background: #fff;
+  border: 1px solid #e2e8f4;
+  border-radius: 20px;
+  padding: 8px;
+  box-shadow: 0 24px 55px rgba(3, 31, 75, 0.12);
+}
+.sa-page .sa-hero-photo {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #eaf0f8;
+}
+.sa-page .sa-hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.sa-page .sa-hero-caption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px 6px;
+  background: #fff;
+  color: #031F4B;
+  font-size: 14px;
+  font-weight: 600;
+}
+.sa-page .sa-hero-caption i {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #fff0f0;
+  color: #ec1a22;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Destination Flag Links Strip */
+.sa-page .sa-dest-strip {
+  background: #fff;
+  border-bottom: 1px solid #e6ebf4;
+  padding: 16px 0;
+}
+.sa-page .sa-dest-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sa-page .sa-dest-strip-label {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #031F4B;
+  margin-right: 4px;
+}
+.sa-page .sa-flag-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 auto;
+}
+.sa-page .sa-flag-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  background: #f8fafd;
+  border: 1px solid #e2e8f4;
+  border-radius: 99px;
+  color: #031F4B;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.sa-page .sa-flag-link:hover,
+.sa-page .sa-flag-link:focus-visible {
+  background: #031F4B;
+  border-color: #031F4B;
+  color: #fff;
+  transform: translateY(-2px);
+}
+.sa-page .sa-flag-link .lp-flag {
+  width: 26px;
+  height: 18px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+/* Sticky-header scroll offset for destination anchors */
+.sa-page #countries,
+.sa-page [id^="dest-"] {
+  scroll-margin-top: 98px;
+}
+
+/* Counselling Modal */
+.sa-page .sa-modal .modal-content {
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(3, 31, 75, 0.28);
+}
+.sa-page .sa-modal .modal-header {
+  background: #031F4B;
+  color: #fff;
+  padding: 20px 24px;
+  border-bottom: 3px solid #ec1a22;
+}
+.sa-page .sa-modal .modal-title {
+  color: #fff;
+  font-size: 21px;
+  font-weight: 700;
+}
+.sa-page .sa-modal .modal-body {
+  padding: 24px;
+  background: #fff;
+}
+.sa-page .sa-modal .form-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #031F4B;
+  margin-bottom: 6px;
+}
+.sa-page .sa-modal .form-control,
+.sa-page .sa-modal .form-select {
+  height: 44px;
+  border: 1px solid #d8e1ee;
+  border-radius: 8px;
+  font-size: 14.5px;
+  color: #222;
+  background-color: #f9fbff;
+}
+.sa-page .sa-modal textarea.form-control {
+  height: auto;
+  min-height: 84px;
+}
+.sa-page .sa-modal .form-control:focus,
+.sa-page .sa-modal .form-select:focus {
+  border-color: #031F4B;
+  box-shadow: 0 0 0 3px rgba(3, 31, 75, 0.12);
+  background-color: #fff;
+}
+.sa-page .sa-modal .theme-btn {
+  width: 100%;
+  justify-content: center;
+}
+.sa-page .sa-modal .form-messege {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 991px) {
+  .sa-page .sa-hero {
+    padding: 32px 0 30px;
+  }
+  .sa-page .sa-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+}
+@media (max-width: 575px) {
+  .sa-page .sa-hero {
+    padding: 24px 0 26px;
+  }
+  .sa-page .sa-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .sa-page .sa-hero-actions .theme-btn {
+    width: 100%;
+  }
+  .sa-page .sa-explore-link {
+    justify-content: center;
+  }
+  .sa-page .sa-flag-links {
+    gap: 8px;
+  }
+  .sa-page .sa-flag-link {
+    padding: 7px 12px;
+    font-size: 13px;
   }
 }

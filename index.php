@@ -3,7 +3,7 @@ $seo = [
     'title' => 'Study Abroad & Visa Agent in Noida | Destination VISA & Passport',
     'description' => 'Study abroad, visa and passport consultants in Sector 29, Noida: student, tourist, business, job seeker and migrate visas plus passport application and renewal.',
     'path' => '/',
-    'preload' => '/assets/img/slider/slid.webp',
+    'preload' => '/assets/img/about/study-abroad.jpg',
 ];
 ?>
 <!DOCTYPE html>
@@ -26,15 +26,36 @@ $seo = [
 
         <!-- hero slider -->
         <div class="hero-section hero-slider owl-carousel owl-theme">
+            <div class="hero-single" style="background-image: url(assets/img/about/study-abroad-banner.jpg)">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-md-7 col-lg-7">
+                            <div class="hero-content">
+                                <h6 class="hero-sub-title wow animate__animated animate__fadeInUp" data-wow-duration="1s" data-wow-delay=".50s">Study Abroad Consultants in Noida</h6>
+                                <h1 class="hero-title wow animate__animated animate__fadeInUp" data-wow-duration="1s" data-wow-delay=".50s">
+                                    Study Abroad With <span>Expert Guidance</span>
+                                </h1>
+                                <p class="wow animate__animated animate__fadeInUp" data-wow-duration="1s" data-wow-delay=".75s">
+                                    Our team of professional study abroad consultants helps you choose the country and university, prepare your documents and get your student visa.
+                                </p>
+                                <div class="hero-btn wow animate__animated animate__fadeInUp" data-wow-duration="1s" data-wow-delay="1s">
+                                    <a href="<?= $BASE ?>/contact-us" class="theme-btn">Free Counselling<i class="far fa-arrow-right"></i></a>
+                                    <a href="<?= $BASE ?>/study-abroad" class="theme-btn theme-btn2">Study Abroad<i class="far fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <div class="hero-single" style="background-image: url(<?= $BASE ?>/assets/img/slider/slid.webp)">
                 <div class="container">
                     <div class="row align-items-center">
                         <div class="col-md-7 col-lg-7">
                             <div class="hero-content">
                                 <h6 class="hero-sub-title wow animate__animated animate__fadeInUp" data-wow-duration="1s" data-wow-delay=".50s">Best Visa Consulting Agency</h6>
-                                <h1 class="hero-title wow animate__animated animate__fadeInUp" data-wow-duration="1s" data-wow-delay=".50s">
+                                <h2 class="hero-title wow animate__animated animate__fadeInUp" data-wow-duration="1s" data-wow-delay=".50s">
                                     We Are Trusted Visa And <span>Immigration</span> Agency
-                                </h1>
+                                </h2>
                                 <p class="wow animate__animated animate__fadeInUp" data-wow-duration="1s" data-wow-delay=".75s">
                                     M/S Destination, your trusted Passport Agent in Noida, offering seamless and hassle-free passport application and renewal services.
                                 </p>
@@ -83,27 +104,6 @@ $seo = [
                                 <div class="hero-btn wow animate__animated animate__fadeInUp" data-wow-duration="1s" data-wow-delay="1s">
                                     <a href="<?= $BASE ?>/contact-us" class="theme-btn">Contact Us<i class="far fa-arrow-right"></i></a>
                                     <a href="<?= $BASE ?>/about-us" class="theme-btn theme-btn2">About Us<i class="far fa-arrow-right"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="hero-single" style="background-image: url(<?= $BASE ?>/assets/img/slider/slider-1.jpg)">
-                <div class="container">
-                    <div class="row align-items-center">
-                        <div class="col-md-7 col-lg-7">
-                            <div class="hero-content">
-                                <h6 class="hero-sub-title wow animate__animated animate__fadeInUp" data-wow-duration="1s" data-wow-delay=".50s">Study Abroad Consultants in Noida</h6>
-                                <h2 class="hero-title wow animate__animated animate__fadeInUp" data-wow-duration="1s" data-wow-delay=".50s">
-                                    Study Abroad With <span>Expert Guidance</span>
-                                </h2>
-                                <p class="wow animate__animated animate__fadeInUp" data-wow-duration="1s" data-wow-delay=".75s">
-                                    Our team of professional study abroad consultants helps you choose the country and university, prepare your documents and get your student visa.
-                                </p>
-                                <div class="hero-btn wow animate__animated animate__fadeInUp" data-wow-duration="1s" data-wow-delay="1s">
-                                    <a href="<?= $BASE ?>/contact-us" class="theme-btn">Free Counselling<i class="far fa-arrow-right"></i></a>
-                                    <a href="<?= $BASE ?>/study-abroad" class="theme-btn theme-btn2">Study Abroad<i class="far fa-arrow-right"></i></a>
                                 </div>
                             </div>
                         </div>
@@ -198,10 +198,16 @@ $seo = [
                                 <h2 class="site-title">Your Trusted <span>Passport And </span> Visa Consultant</h2>
                             </div>
                             <p class="about-text">
-                                At M/S Destination, we specialize in comprehensive passport and visa consultancy services, ensuring a smooth and hassle-free experience for all your travel documentation needs.
+                                At M/S Destination, we specialize in <a href="<?= $BASE ?>/study-abroad"><strong>study abroad counselling</strong></a>, passport assistance, and visa consultancy services, ensuring a smooth and hassle-free experience for students, families, and travellers.
                             </p>
                             <div class="about-list-wrapper">
                                 <ul class="about-list list-unstyled">
+                                    <li>
+                                        <div class="icon"><span class="fas fa-check-circle"></span></div>
+                                        <div class="text">
+                                            <p><strong><a href="<?= $BASE ?>/study-abroad">Study Abroad Counselling &amp; University Admissions</a></strong></p>
+                                        </div>
+                                    </li>
                                     <li>
                                         <div class="icon"><span class="fas fa-check-circle"></span></div>
                                         <div class="text">
@@ -239,20 +245,31 @@ $seo = [
         <!-- feature area -->
         <div class="feature-area pb-120">
             <div class="container">
-                <div class="row">
-                    <div class="col-md-6 col-lg-4">
-                        <div class="feature-item">
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-item h-100">
+                            <div class="feature-icon">
+                                <i class="flaticon-education"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4><a href="<?= $BASE ?>/study-abroad">Study Abroad</a></h4>
+                                <p>Get personalized guidance on choosing a country, shortlisting universities, preparing your SOP and documents, and filing your student visa.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-item active h-100">
                             <div class="feature-icon">
                                 <i class="flaticon-technology"></i>
                             </div>
                             <div class="feature-content">
                                 <h4><a href="javascript:void(0)">Online Visa Application</a></h4>
-                                <p>An online visa application is a process that allows individuals to apply for a visa electronically through a government website or an authorized online portal. </p>
+                                <p>An online visa application is a process that allows individuals to apply for a visa electronically through a government website or an authorized online portal.</p>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="feature-item active">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-item h-100">
                             <div class="feature-icon">
                                 <i class="flaticon-education"></i>
                             </div>
@@ -262,8 +279,8 @@ $seo = [
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="feature-item">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-item active h-100">
                             <div class="feature-icon">
                                 <i class="flaticon-education-1"></i>
                             </div>
@@ -296,7 +313,7 @@ $seo = [
                                 <span class="site-title-tagline">Our Skills</span>
                                 <h2 class="site-title">We Offers You The <span>Best Immigration</span> Service</h2>
                                 <p class="skill-details">
-                                    At M/S Destination, we are committed to providing you with the best immigration services tailored to your unique needs. Whether you're planning to move abroad for work, study, business, or family reunification, our team of experts is here to guide you through every step of the immigration process.
+                                    At M/S Destination, we provide tailored <a href="<?= $BASE ?>/study-abroad"><strong>study abroad counselling</strong></a> and visa services for your unique goals. Whether you're planning to study overseas or travel for work, business, or family visits, our Noida team guides you through every step—from university shortlisting and documentation to visa filing.
                                 </p>
                                 <div class="skills-section">
                                     <div class="progress-box">
@@ -387,7 +404,7 @@ $seo = [
                             <img src="<?= $BASE ?>/assets/img/country/usa.jpg" alt="United States flag" width="400" height="400" loading="lazy" decoding="async">
                         </div>
                         <div class="country-content">
-                            <h4><a href="<?= $BASE ?>/study-abroad#countries">United States</a></h4>
+                            <h4><a href="<?= $BASE ?>/study-abroad#dest-usa">United States</a></h4>
                         </div>
                     </div>
                     <div class="country-item">
@@ -398,7 +415,7 @@ $seo = [
                             <img src="<?= $BASE ?>/assets/img/country/australia.jpg" alt="Australian flag" width="400" height="400" loading="lazy" decoding="async">
                         </div>
                         <div class="country-content">
-                            <h4><a href="<?= $BASE ?>/study-abroad#countries">Australia</a></h4>
+                            <h4><a href="<?= $BASE ?>/study-abroad#dest-australia">Australia</a></h4>
                         </div>
                     </div>
                     <div class="country-item">
@@ -409,7 +426,7 @@ $seo = [
                             <img src="<?= $BASE ?>/assets/img/country/uk.jpg" alt="United Kingdom flag" width="400" height="400" loading="lazy" decoding="async">
                         </div>
                         <div class="country-content">
-                            <h4><a href="<?= $BASE ?>/study-abroad#countries">United Kingdom</a></h4>
+                            <h4><a href="<?= $BASE ?>/study-abroad#dest-uk">United Kingdom</a></h4>
                         </div>
                     </div>
                     <div class="country-item">
@@ -420,7 +437,7 @@ $seo = [
                             <img src="<?= $BASE ?>/assets/img/country/canada.jpg" alt="Canadian flag" width="400" height="400" loading="lazy" decoding="async">
                         </div>
                         <div class="country-content">
-                            <h4><a href="<?= $BASE ?>/study-abroad#countries">Canada</a></h4>
+                            <h4><a href="<?= $BASE ?>/study-abroad#dest-canada">Canada</a></h4>
                         </div>
                     </div>
                     <div class="country-item">
@@ -431,7 +448,7 @@ $seo = [
                             <img src="<?= $BASE ?>/assets/img/country/singapore.jpg" alt="Singapore flag" width="400" height="400" loading="lazy" decoding="async">
                         </div>
                         <div class="country-content">
-                            <h4><a href="<?= $BASE ?>/study-abroad#countries">Singapore</a></h4>
+                            <h4><a href="<?= $BASE ?>/study-abroad#dest-singapore">Singapore</a></h4>
                         </div>
                     </div>
                     <div class="country-item">
@@ -442,7 +459,7 @@ $seo = [
                             <img src="<?= $BASE ?>/assets/img/country/newzealand.jpg" alt="New Zealand flag" width="400" height="400" loading="lazy" decoding="async">
                         </div>
                         <div class="country-content">
-                            <h4><a href="<?= $BASE ?>/study-abroad#countries">New Zealand</a></h4>
+                            <h4><a href="<?= $BASE ?>/study-abroad#dest-nz">New Zealand</a></h4>
                         </div>
                     </div>
                 </div>

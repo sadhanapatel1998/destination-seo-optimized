@@ -19,147 +19,84 @@ $seo = [
     <?php include("include/header.php") ?>
     <!-- Header End -->
 
-    <main class="home-3 main lp-page">
+    <main class="home-3 main lp-page sa-page">
 
-        <!-- Hero Landing Section -->
-        <section class="lp-hero" style="background-image: url(<?= $BASE ?>/assets/img/slider/slider-1.jpg)">
+        <!-- Hero Section -->
+        <section class="sa-hero">
             <div class="container">
-                <div class="row align-items-center g-4 g-lg-5">
-                    <div class="col-lg-7">
-                        <nav class="lp-breadcrumb" aria-label="Breadcrumb">
+                <div class="sa-hero-grid">
+                    <div class="sa-hero-content">
+                        <nav class="sa-breadcrumb" aria-label="Breadcrumb">
                             <a href="<?= $BASE ?>/"><i class="far fa-home"></i> Home</a>
                             <span>/</span>
                             <span>Study Abroad</span>
                         </nav>
-                        <div class="lp-eyebrow">
+                        <div class="sa-eyebrow">
                             <svg class="lp-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                            Study Abroad Consultants in Noida
+                            Study Abroad Counselling in Noida
                         </div>
-                        <h1>Turn Your <span>Study Abroad</span> Dream Into Reality</h1>
-                        <p class="lp-hero-lead">
-                            Personalized university shortlisting, SOP guidance, and end-to-end student visa filing from our Noida consultants.
+                        <h1>Find the Right Course and University Abroad</h1>
+                        <p class="sa-hero-desc">
+                            Get help choosing a study destination, shortlisting universities, and preparing your application and student visa documents.
                         </p>
-                        <div class="lp-hero-pills">
-                            <span><i class="fas fa-check-circle"></i> Personalized University Shortlisting</span>
-                            <span><i class="fas fa-check-circle"></i> SOP &amp; Document Review</span>
-                            <span><i class="fas fa-check-circle"></i> End-to-End Visa Filing</span>
-                        </div>
-                        <div class="lp-hero-actions">
-                            <a href="#consultation-form" class="theme-btn">Book Free Counselling <i class="far fa-arrow-right"></i></a>
-                            <a href="tel:+919810679846" class="lp-btn-outline"><i class="far fa-phone"></i> +91 9810679846</a>
+                        <div class="sa-hero-actions">
+                            <button type="button" class="theme-btn" data-bs-toggle="modal" data-bs-target="#counsellingModal">
+                                Book Free Counselling <i class="far fa-arrow-right"></i>
+                            </button>
+                            <a href="#countries" class="sa-explore-link sa-scroll-link">
+                                Explore Destinations <i class="far fa-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
-                    <div class="col-lg-5">
-                        <div class="lp-form-card" id="consultation-form">
-                            <h2>Get Free Study Abroad Counselling</h2>
-                            <p class="lp-form-sub">Share your preferred country and intake. A consultant will call you back.</p>
-                            <form method="post" action="<?= $BASE ?>/assets/php/contact.php" id="quote-form" class="js-ajax-form">
-                                <div class="form-group">
-                                    <input type="text" class="form-control" name="name" placeholder="Student / Parent Name" aria-label="Your Name" autocomplete="name" minlength="2" maxlength="100" required>
-                                </div>
-                                <div class="row g-2">
-                                    <div class="col-sm-6 form-group">
-                                        <input type="tel" class="form-control" name="phone" placeholder="Phone Number" aria-label="Phone Number" autocomplete="tel" minlength="10" maxlength="20">
-                                    </div>
-                                    <div class="col-sm-6 form-group">
-                                        <input type="email" class="form-control" name="email" placeholder="Email Address" aria-label="Your Email" autocomplete="email" maxlength="150" required>
-                                    </div>
-                                </div>
-                                <div class="row g-2">
-                                    <div class="col-sm-6 form-group">
-                                        <select class="form-select" name="visa" aria-label="Select Visa">
-                                            <option value="2" selected>Student Visa</option>
-                                            <option value="1">Business Visa</option>
-                                            <option value="3">Job Seeker Visa</option>
-                                            <option value="4">Tourist Visa</option>
-                                            <option value="5">Migrate Visa</option>
-                                            <option value="6">Transit Visa</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-sm-6 form-group">
-                                        <select class="form-select" name="country" aria-label="Select Country">
-                                            <option value="0">Preferred Country</option>
-                                            <option value="3">United States (USA)</option>
-                                            <option value="4">United Kingdom (UK)</option>
-                                            <option value="2">Canada</option>
-                                            <option value="7">Australia</option>
-                                            <option value="5">Singapore</option>
-                                            <option value="9">Schengen / Europe</option>
-                                            <option value="6">Dubai / UAE</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <textarea class="form-control" name="message" rows="3" placeholder="Tell us your target course, intake, or questions..." aria-label="Your Message" minlength="5" maxlength="3000" required></textarea>
-                                </div>
-                                <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
-                                    <label for="website-q">Leave this field empty</label>
-                                    <input type="text" name="website" id="website-q" tabindex="-1" autocomplete="off">
-                                </div>
-                                <button type="submit" class="theme-btn">Request Free Callback <i class="far fa-arrow-right"></i></button>
-                                <div class="form-group mb-0 mt-2">
-                                    <div class="form-messege" role="status" aria-live="polite"></div>
-                                </div>
-                            </form>
+                    <div class="sa-hero-media">
+                        <div class="sa-hero-photo">
+                            <img src="<?= $BASE ?>/assets/img/service/student-visa.webp" alt="Indian students carrying books on a university campus" width="550" height="336" decoding="async">
+                        </div>
+                        <div class="sa-hero-caption">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            <span>In-person counselling in Sector 29, Noida.</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-        <!-- Hero Landing Section End -->
+        <!-- Hero Section End -->
 
-        <!-- Trust Strip -->
-        <section class="lp-stats-bar">
+        <!-- Destination Flag Links Strip -->
+        <section class="sa-dest-strip" aria-label="Study destination quick links">
             <div class="container">
-                <div class="row g-3">
-                    <div class="col-sm-6 col-lg-3">
-                        <div class="lp-stat-box">
-                            <div class="lp-stat-icon">
-                                <svg class="lp-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                            </div>
-                            <div>
-                                <strong>6+ Top Destinations</strong>
-                                <span>USA, UK, Canada, Australia &amp; more</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-6 col-lg-3">
-                        <div class="lp-stat-box">
-                            <div class="lp-stat-icon">
-                                <svg class="lp-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
-                            </div>
-                            <div>
-                                <strong>Complete File Check</strong>
-                                <span>Academic, financial &amp; SOP review</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-6 col-lg-3">
-                        <div class="lp-stat-box">
-                            <div class="lp-stat-icon">
-                                <svg class="lp-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                            </div>
-                            <div>
-                                <strong>Mock Interviews</strong>
-                                <span>One-on-one embassy prep</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-6 col-lg-3">
-                        <div class="lp-stat-box">
-                            <div class="lp-stat-icon">
-                                <svg class="lp-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                            </div>
-                            <div>
-                                <strong>Sector 29, Noida</strong>
-                                <span>In-person &amp; phone counselling</span>
-                            </div>
-                        </div>
+                <div class="sa-dest-strip-inner">
+                    <span class="sa-dest-strip-label">Destinations:</span>
+                    <div class="sa-flag-links">
+                        <a href="#dest-usa" class="sa-flag-link sa-scroll-link">
+                            <svg class="lp-flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><g fill="#b22234"><rect y="0" width="36" height="1.85"/><rect y="3.7" width="36" height="1.85"/><rect y="7.4" width="36" height="1.85"/><rect y="11.1" width="36" height="1.85"/><rect y="14.8" width="36" height="1.85"/><rect y="18.5" width="36" height="1.85"/><rect y="22.15" width="36" height="1.85"/></g><rect width="15" height="13" fill="#3c3b6e"/><g fill="#fff"><circle cx="3" cy="2.5" r=".7"/><circle cx="7.5" cy="2.5" r=".7"/><circle cx="12" cy="2.5" r=".7"/><circle cx="5.2" cy="5" r=".7"/><circle cx="9.8" cy="5" r=".7"/><circle cx="3" cy="7.5" r=".7"/><circle cx="7.5" cy="7.5" r=".7"/><circle cx="12" cy="7.5" r=".7"/><circle cx="5.2" cy="10" r=".7"/><circle cx="9.8" cy="10" r=".7"/></g></svg>
+                            <span>USA</span>
+                        </a>
+                        <a href="#dest-uk" class="sa-flag-link sa-scroll-link">
+                            <svg class="lp-flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#012169"/><path d="M0 0l36 24M36 0L0 24" stroke="#fff" stroke-width="4"/><path d="M0 0l36 24M36 0L0 24" stroke="#C8102E" stroke-width="2"/><path d="M18 0v24M0 12h36" stroke="#fff" stroke-width="6.5"/><path d="M18 0v24M0 12h36" stroke="#C8102E" stroke-width="3.8"/></svg>
+                            <span>UK</span>
+                        </a>
+                        <a href="#dest-canada" class="sa-flag-link sa-scroll-link">
+                            <svg class="lp-flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><rect width="9" height="24" fill="#d80621"/><rect x="27" width="9" height="24" fill="#d80621"/><path d="M18 5l1.3 3.3 3-.6-1.1 2.7 2.1 1.2-1.7 1.3.4 2.1-3-.5v3.5h-2v-3.5l-3 .5.4-2.1-1.7-1.3 2.1-1.2-1.1-2.7 3 .6z" fill="#d80621"/></svg>
+                            <span>Canada</span>
+                        </a>
+                        <a href="#dest-australia" class="sa-flag-link sa-scroll-link">
+                            <svg class="lp-flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#00008B"/><path d="M0 0l18 12M18 0L0 12" stroke="#fff" stroke-width="2.2"/><path d="M0 0l18 12M18 0L0 12" stroke="#f00" stroke-width="1"/><path d="M9 0v12M0 6h18" stroke="#fff" stroke-width="3.6"/><path d="M9 0v12M0 6h18" stroke="#f00" stroke-width="2"/><g fill="#fff"><circle cx="9" cy="18" r="1.8"/><circle cx="27" cy="6" r="1.1"/><circle cx="24" cy="11" r="1"/><circle cx="30" cy="10" r="1"/><circle cx="27" cy="16" r="1.2"/><circle cx="30" cy="19" r=".8"/></g></svg>
+                            <span>Australia</span>
+                        </a>
+                        <a href="#dest-singapore" class="sa-flag-link sa-scroll-link">
+                            <svg class="lp-flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="12" fill="#EF3340"/><rect y="12" width="36" height="12" fill="#fff"/><circle cx="8.5" cy="6" r="3.8" fill="#fff"/><circle cx="10.2" cy="6" r="3.2" fill="#EF3340"/><g fill="#fff"><circle cx="11.5" cy="4.2" r=".7"/><circle cx="13.5" cy="5.5" r=".7"/><circle cx="12.8" cy="7.7" r=".7"/><circle cx="10.3" cy="7.7" r=".7"/><circle cx="9.6" cy="5.5" r=".7"/></g></svg>
+                            <span>Singapore</span>
+                        </a>
+                        <a href="#dest-nz" class="sa-flag-link sa-scroll-link">
+                            <svg class="lp-flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#00247D"/><path d="M0 0l18 12M18 0L0 12" stroke="#fff" stroke-width="2.2"/><path d="M0 0l18 12M18 0L0 12" stroke="#CC142B" stroke-width="1"/><path d="M9 0v12M0 6h18" stroke="#fff" stroke-width="3.6"/><path d="M9 0v12M0 6h18" stroke="#CC142B" stroke-width="2"/><g fill="#CC142B" stroke="#fff" stroke-width=".6"><circle cx="27" cy="5.5" r="1.2"/><circle cx="23.5" cy="10.5" r="1.1"/><circle cx="30.5" cy="9.5" r="1.1"/><circle cx="27" cy="17.5" r="1.3"/></g></svg>
+                            <span>New Zealand</span>
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
-        <!-- Trust Strip End -->
+        <!-- Destination Flag Links Strip End -->
 
         <!-- Visual Counselling Showcase -->
         <section class="lp-section">
@@ -189,7 +126,7 @@ $seo = [
                             <li><i class="far fa-check"></i> <div><strong>Dedicated Visa Desk:</strong> Seamless transition from offer letter to <a href="<?= $BASE ?>/student-visa"><strong>Student Visa</strong></a> approval.</div></li>
                         </ul>
                         <div class="lp-showcase-actions">
-                            <a href="#consultation-form" class="theme-btn">Book In-Person or Phone Session <i class="far fa-arrow-right"></i></a>
+                            <button type="button" class="theme-btn" data-bs-toggle="modal" data-bs-target="#counsellingModal">Book In-Person or Phone Session <i class="far fa-arrow-right"></i></button>
                             <a href="tel:+919810679846" class="lp-call-link"><i class="far fa-phone"></i> +91 9810679846</a>
                         </div>
                     </div>
@@ -207,7 +144,7 @@ $seo = [
                     <p>We help students match their academic profile, budget, and career goals with leading universities across the world.</p>
                 </div>
                 <div class="row g-4">
-                    <div class="col-md-6 col-lg-4">
+                    <div class="col-md-6 col-lg-4" id="dest-usa">
                         <div class="lp-card lp-dest-card">
                             <div class="lp-card-top">
                                 <svg class="lp-flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><g fill="#b22234"><rect y="0" width="36" height="1.85"/><rect y="3.7" width="36" height="1.85"/><rect y="7.4" width="36" height="1.85"/><rect y="11.1" width="36" height="1.85"/><rect y="14.8" width="36" height="1.85"/><rect y="18.5" width="36" height="1.85"/><rect y="22.15" width="36" height="1.85"/></g><rect width="15" height="13" fill="#3c3b6e"/><g fill="#fff"><circle cx="3" cy="2.5" r=".7"/><circle cx="7.5" cy="2.5" r=".7"/><circle cx="12" cy="2.5" r=".7"/><circle cx="5.2" cy="5" r=".7"/><circle cx="9.8" cy="5" r=".7"/><circle cx="3" cy="7.5" r=".7"/><circle cx="7.5" cy="7.5" r=".7"/><circle cx="12" cy="7.5" r=".7"/><circle cx="5.2" cy="10" r=".7"/><circle cx="9.8" cy="10" r=".7"/></g></svg>
@@ -220,10 +157,10 @@ $seo = [
                                 <li><i class="far fa-check"></i> OPT &amp; STEM OPT career pathways</li>
                                 <li><i class="far fa-check"></i> Mock embassy visa interview prep</li>
                             </ul>
-                            <a href="#consultation-form" class="lp-card-cta">Enquire for USA <i class="far fa-arrow-right"></i></a>
+                            <a href="#counsellingModal" class="lp-card-cta" data-bs-toggle="modal" data-bs-target="#counsellingModal" data-country="3">Enquire for USA <i class="far fa-arrow-right"></i></a>
                         </div>
                     </div>
-                    <div class="col-md-6 col-lg-4">
+                    <div class="col-md-6 col-lg-4" id="dest-uk">
                         <div class="lp-card lp-dest-card">
                             <div class="lp-card-top">
                                 <svg class="lp-flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#012169"/><path d="M0 0l36 24M36 0L0 24" stroke="#fff" stroke-width="4"/><path d="M0 0l36 24M36 0L0 24" stroke="#C8102E" stroke-width="2"/><path d="M18 0v24M0 12h36" stroke="#fff" stroke-width="6.5"/><path d="M18 0v24M0 12h36" stroke="#C8102E" stroke-width="3.8"/></svg>
@@ -236,10 +173,10 @@ $seo = [
                                 <li><i class="far fa-check"></i> Graduate Route post-study work option</li>
                                 <li><i class="far fa-check"></i> IHS &amp; financial maintenance checks</li>
                             </ul>
-                            <a href="#consultation-form" class="lp-card-cta">Enquire for UK <i class="far fa-arrow-right"></i></a>
+                            <a href="#counsellingModal" class="lp-card-cta" data-bs-toggle="modal" data-bs-target="#counsellingModal" data-country="4">Enquire for UK <i class="far fa-arrow-right"></i></a>
                         </div>
                     </div>
-                    <div class="col-md-6 col-lg-4">
+                    <div class="col-md-6 col-lg-4" id="dest-canada">
                         <div class="lp-card lp-dest-card">
                             <div class="lp-card-top">
                                 <svg class="lp-flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><rect width="9" height="24" fill="#d80621"/><rect x="27" width="9" height="24" fill="#d80621"/><path d="M18 5l1.3 3.3 3-.6-1.1 2.7 2.1 1.2-1.7 1.3.4 2.1-3-.5v3.5h-2v-3.5l-3 .5.4-2.1-1.7-1.3 2.1-1.2-1.1-2.7 3 .6z" fill="#d80621"/></svg>
@@ -252,10 +189,10 @@ $seo = [
                                 <li><i class="far fa-check"></i> Study Permit &amp; biometrics scheduling</li>
                                 <li><i class="far fa-check"></i> PGWP-eligible program selection</li>
                             </ul>
-                            <a href="#consultation-form" class="lp-card-cta">Enquire for Canada <i class="far fa-arrow-right"></i></a>
+                            <a href="#counsellingModal" class="lp-card-cta" data-bs-toggle="modal" data-bs-target="#counsellingModal" data-country="2">Enquire for Canada <i class="far fa-arrow-right"></i></a>
                         </div>
                     </div>
-                    <div class="col-md-6 col-lg-4">
+                    <div class="col-md-6 col-lg-4" id="dest-australia">
                         <div class="lp-card lp-dest-card">
                             <div class="lp-card-top">
                                 <svg class="lp-flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#00008B"/><path d="M0 0l18 12M18 0L0 12" stroke="#fff" stroke-width="2.2"/><path d="M0 0l18 12M18 0L0 12" stroke="#f00" stroke-width="1"/><path d="M9 0v12M0 6h18" stroke="#fff" stroke-width="3.6"/><path d="M9 0v12M0 6h18" stroke="#f00" stroke-width="2"/><g fill="#fff"><circle cx="9" cy="18" r="1.8"/><circle cx="27" cy="6" r="1.1"/><circle cx="24" cy="11" r="1"/><circle cx="30" cy="10" r="1"/><circle cx="27" cy="16" r="1.2"/><circle cx="30" cy="19" r=".8"/></g></svg>
@@ -268,10 +205,10 @@ $seo = [
                                 <li><i class="far fa-check"></i> Subclass 500 visa filing assistance</li>
                                 <li><i class="far fa-check"></i> Financial &amp; sponsor affidavit review</li>
                             </ul>
-                            <a href="#consultation-form" class="lp-card-cta">Enquire for Australia <i class="far fa-arrow-right"></i></a>
+                            <a href="#counsellingModal" class="lp-card-cta" data-bs-toggle="modal" data-bs-target="#counsellingModal" data-country="7">Enquire for Australia <i class="far fa-arrow-right"></i></a>
                         </div>
                     </div>
-                    <div class="col-md-6 col-lg-4">
+                    <div class="col-md-6 col-lg-4" id="dest-singapore">
                         <div class="lp-card lp-dest-card">
                             <div class="lp-card-top">
                                 <svg class="lp-flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="12" fill="#EF3340"/><rect y="12" width="36" height="12" fill="#fff"/><circle cx="8.5" cy="6" r="3.8" fill="#fff"/><circle cx="10.2" cy="6" r="3.2" fill="#EF3340"/><g fill="#fff"><circle cx="11.5" cy="4.2" r=".7"/><circle cx="13.5" cy="5.5" r=".7"/><circle cx="12.8" cy="7.7" r=".7"/><circle cx="10.3" cy="7.7" r=".7"/><circle cx="9.6" cy="5.5" r=".7"/></g></svg>
@@ -284,10 +221,10 @@ $seo = [
                                 <li><i class="far fa-check"></i> Student's Pass (STP) SOLAR filing</li>
                                 <li><i class="far fa-check"></i> Fast turnaround &amp; clear documentation</li>
                             </ul>
-                            <a href="#consultation-form" class="lp-card-cta">Enquire for Singapore <i class="far fa-arrow-right"></i></a>
+                            <a href="#counsellingModal" class="lp-card-cta" data-bs-toggle="modal" data-bs-target="#counsellingModal" data-country="5">Enquire for Singapore <i class="far fa-arrow-right"></i></a>
                         </div>
                     </div>
-                    <div class="col-md-6 col-lg-4">
+                    <div class="col-md-6 col-lg-4" id="dest-nz">
                         <div class="lp-card lp-dest-card">
                             <div class="lp-card-top">
                                 <svg class="lp-flag" viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#00247D"/><path d="M0 0l18 12M18 0L0 12" stroke="#fff" stroke-width="2.2"/><path d="M0 0l18 12M18 0L0 12" stroke="#CC142B" stroke-width="1"/><path d="M9 0v12M0 6h18" stroke="#fff" stroke-width="3.6"/><path d="M9 0v12M0 6h18" stroke="#CC142B" stroke-width="2"/><g fill="#CC142B" stroke="#fff" stroke-width=".6"><circle cx="27" cy="5.5" r="1.2"/><circle cx="23.5" cy="10.5" r="1.1"/><circle cx="30.5" cy="9.5" r="1.1"/><circle cx="27" cy="17.5" r="1.3"/></g></svg>
@@ -300,7 +237,7 @@ $seo = [
                                 <li><i class="far fa-check"></i> Fee Paying Student Visa support</li>
                                 <li><i class="far fa-check"></i> Post-study work visa eligibility advice</li>
                             </ul>
-                            <a href="#consultation-form" class="lp-card-cta">Enquire for New Zealand <i class="far fa-arrow-right"></i></a>
+                            <a href="#counsellingModal" class="lp-card-cta" data-bs-toggle="modal" data-bs-target="#counsellingModal" data-country="0">Enquire for New Zealand <i class="far fa-arrow-right"></i></a>
                         </div>
                     </div>
                 </div>
@@ -431,7 +368,7 @@ $seo = [
                                 </div>
                             </div>
                             <div class="lp-cta-actions">
-                                <a href="#consultation-form" class="theme-btn">Get Free Counselling <i class="far fa-arrow-right"></i></a>
+                                <button type="button" class="theme-btn" data-bs-toggle="modal" data-bs-target="#counsellingModal">Get Free Counselling <i class="far fa-arrow-right"></i></button>
                                 <a href="tel:+919810679846" class="lp-btn-outline"><i class="far fa-phone"></i> Call Now</a>
                             </div>
                         </div>
@@ -475,6 +412,74 @@ $seo = [
         </section>
         <!-- Combined FAQ & CTA Section End -->
 
+        <!-- Counselling Modal -->
+        <div class="modal fade sa-modal" id="counsellingModal" tabindex="-1" aria-labelledby="counsellingModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title" id="counsellingModalLabel">Book Free Study Abroad Counselling</h2>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="mb-3" style="color:#222;font-size:14.5px;">Share your details and preferred destination. Our Noida counsellor will call you back.</p>
+                        <form method="post" action="<?= $BASE ?>/assets/php/contact.php" id="quote-form" class="js-ajax-form">
+                            <input type="hidden" name="visa" value="2">
+                            <div class="mb-3">
+                                <label for="sa-name" class="form-label">Student / Parent Name</label>
+                                <input type="text" class="form-control" id="sa-name" name="name" placeholder="Enter your full name" autocomplete="name" minlength="2" maxlength="100" required>
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-sm-6">
+                                    <label for="sa-phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="sa-phone" name="phone" placeholder="10-digit mobile number" autocomplete="tel" minlength="10" maxlength="20">
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="sa-email" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="sa-email" name="email" placeholder="you@example.com" autocomplete="email" maxlength="150" required>
+                                </div>
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-sm-6">
+                                    <label for="sa-help" class="form-label">What do you need help with?</label>
+                                    <select class="form-select" id="sa-help" name="subject" required>
+                                        <option value="Course &amp; University Selection" selected>Course &amp; University Selection</option>
+                                        <option value="Application Guidance">Application Guidance</option>
+                                        <option value="Student Visa Guidance">Student Visa Guidance</option>
+                                    </select>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="sa-country" class="form-label">Preferred Country</label>
+                                    <select class="form-select" id="sa-country" name="country">
+                                        <option value="0">Select Country</option>
+                                        <option value="3">United States (USA)</option>
+                                        <option value="4">United Kingdom (UK)</option>
+                                        <option value="2">Canada</option>
+                                        <option value="7">Australia</option>
+                                        <option value="5">Singapore</option>
+                                        <option value="9">Schengen / Europe</option>
+                                        <option value="6">Dubai / UAE</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="sa-message" class="form-label">Message</label>
+                                <textarea class="form-control" id="sa-message" name="message" rows="3" placeholder="Tell us your target course, intake, or questions..." minlength="5" maxlength="3000" required></textarea>
+                            </div>
+                            <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+                                <label for="website-q">Leave this field empty</label>
+                                <input type="text" name="website" id="website-q" tabindex="-1" autocomplete="off">
+                            </div>
+                            <button type="submit" class="theme-btn">Request Free Callback <i class="far fa-arrow-right"></i></button>
+                            <div class="mt-2">
+                                <div class="form-messege" role="status" aria-live="polite"></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Counselling Modal End -->
+
     </main>
 
     <!-- Footer Start -->
@@ -484,6 +489,37 @@ $seo = [
     <!-- Footer link Start -->
     <?php include("include/footer-link.php") ?>
     <!-- Footer link End -->
+
+    <script>
+        (function () {
+            document.querySelectorAll('.sa-scroll-link').forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    var targetId = this.getAttribute('href');
+                    if (!targetId || targetId.charAt(0) !== '#') return;
+                    var targetEl = document.querySelector(targetId);
+                    if (!targetEl) return;
+                    e.preventDefault();
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+
+            var modalEl = document.getElementById('counsellingModal');
+            if (modalEl) {
+                modalEl.addEventListener('show.bs.modal', function (event) {
+                    var trigger = event.relatedTarget;
+                    var countryVal = trigger && trigger.getAttribute('data-country');
+                    var countrySelect = document.getElementById('sa-country');
+                    if (countrySelect && countryVal !== null) {
+                        countrySelect.value = countryVal;
+                    }
+                });
+                modalEl.addEventListener('shown.bs.modal', function () {
+                    var nameInput = document.getElementById('sa-name');
+                    if (nameInput) nameInput.focus();
+                });
+            }
+        })();
+    </script>
 
 </body>
 
